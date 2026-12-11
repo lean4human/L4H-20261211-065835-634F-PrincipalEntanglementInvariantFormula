@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065835-634F-PrincipalEntanglementInvariantFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each tuple of positive local dimensions $D=(d_1,\\ldots,d_n)$ in the following ranges, determine whether the principal entanglement invariant $N_D$ satisfies the proposed formulas.\n\n1. If $n=3$ and $\\min(d_1,d_2,d_3)=2$, then for every pair of integers $r,s\\ge 2$ and every permutation $\\pi$ of $\\{1,2,3\\}$, with $(e_1,e_2,e_3)=(2,r,s)$, the formula is\n   $$\n   N_{(e_{\\pi(1)},e_{\\pi(2)},e_{\\pi(3)})}=\\delta_{r,s}\\max(0,r-3),\n   $$\n   where $\\delta_{r,s}$ is the Kronecker delta.\n2. If $n=3$ and $\\min(d_1,d_2,d_3)\\ge 3$, or if $n\\ge 4$ and each $d_i\\ge 1$, the formula is\n   $$\n   N_D=\\max\\left(0,\\prod_{i=1}^{n}d_i-\\sum_{i=1}^{n}d_i^2+n-1\\right).\n   $$",
+          "title": "The principal entanglement invariant of multipartite systems",
+          "value": "The conjecture asks for an exact formula for the least joint contraction nullity of a complex multipartite tensor as the number and dimensions of its factors vary."
+        },
+        "zh": {
+          "statement": "对下列范围内的每个正整数局部维数组 $D=(d_1,\\ldots,d_n)$，问主纠缠不变量 $N_D$ 是否满足以下公式。\n\n1. 若 $n=3$ 且 $\\min(d_1,d_2,d_3)=2$，则对任意整数 $r,s\\ge 2$ 和 $\\{1,2,3\\}$ 的任意排列 $\\pi$，令 $(e_1,e_2,e_3)=(2,r,s)$，所猜测的公式为\n   $$\n   N_{(e_{\\pi(1)},e_{\\pi(2)},e_{\\pi(3)})}=\\delta_{r,s}\\max(0,r-3),\n   $$\n   其中 $\\delta_{r,s}$ 为克罗内克符号。\n2. 若 $n=3$ 且 $\\min(d_1,d_2,d_3)\\ge 3$，或 $n\\ge 4$ 且每个 $d_i\\ge 1$，所猜测的公式为\n   $$\n   N_D=\\max\\left(0,\\prod_{i=1}^{n}d_i-\\sum_{i=1}^{n}d_i^2+n-1\\right).\n   $$",
+          "title": "多部系统的主纠缠不变量",
+          "value": "这一猜想试图精确描述复多部张量的最小联合核维数如何随因子个数和各局部维数变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman V. Buniy",
+          "Robert P. Feger",
+          "Thomas W. Kephart"
+        ],
+        "locator": "Page sixteen, Section Three, subsection C, Conjecture Three dot Three, Equations Seven and Eight.",
+        "path": "README.md",
+        "prior_credit": "Buniy, Feger and Kephart proposed both formulas in the first version of their 2022 preprint. Appendix A proves the equal-dimension tripartite case as part of its theorem on symmetric states. Appendix B derives properties using the proposed general formula.",
+        "revision": "f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
+        "sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28"
+      },
+      "state": "preparing",
+      "target_digest": "360911246dfaf0b3e79e47d4b860e996cf17cd0efcb9477f8b5cd257eff16183"
+    }
+  }
 }
