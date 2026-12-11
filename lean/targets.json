@@ -24,6 +24,30 @@
           "value": "这一猜想试图精确描述复多部张量的最小联合核维数如何随因子个数和各局部维数变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The special formula includes repeated dimensions and yields zero for unequal remaining dimensions or equal dimensions at most three. The general formula retains factors of dimension one when there are at least four factors and truncates negative values to zero.",
+        "correspondence": {
+          "conclusion": "For every eligible tuple, a tensor attains the proposed joint contraction nullity and every tensor at the same dimensions has nullity at least that value.",
+          "correspondence": "Finite dependent coordinates represent the product basis. The nested linear map collects all complementary contractions. Attainment and the universal lower bound characterize the exact minimum.",
+          "definitions": "The tensor coordinate expansion occurs on page four. The complement families and least principal invariant occur on pages eight and nine. The three block equations in Appendix A exhibit the complex bilinear coordinate convention.",
+          "hypotheses": "The special range has three factors and minimum local dimension two. The general range has three factors all of dimension at least three or at least four factors of arbitrary positive dimensions.",
+          "reviewer": "site-review-zEjTgH6OK3-NX8loxrkUbyL6AvrWSUXQ22rH3ldEpMM",
+          "scope": "The conjunction contains both formulas of the original conjecture. The authors posed a separate conjecture on the size of the coordinate support. Appendix A proves the equal dimension tripartite case for local dimension at least two. Appendix B assumes the proposed general formula to derive its properties.",
+          "source_statement": "Page sixteen in the first arXiv version states Conjecture Three dot Three as Equations Seven and Eight for the stated multipartite dimension ranges."
+        },
+        "dependencies": "The target depends on Mathlib for finite dependent coordinates, finite sums and products, complex linear maps, and finite kernel dimension. No typicality or maximally entangled class membership is a premise.",
+        "domains": "Tensor coordinates and contraction coefficients are complex. Local indices range over finite sets of the specified positive sizes, and kernel dimension is a natural number.",
+        "evidence": {
+          "audit_sha256": "24723f6d45d934e43b58c544da38df8e7618845c614577ae247c3e7e06855a78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45633312a068aa9861a98a8b595e3fc09368f0676fcc47c78b1b3c5927cdcded"
+        },
+        "nonvacuity": "Each range has admissible tuples. It contains the triple of twos, the triple of threes, or the quadruple of twos respectively. Each predicted value still requires an actual tensor attaining it.",
+        "preparer": "site-publication-f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
+        "reviewer": "site-review-zEjTgH6OK3-NX8loxrkUbyL6AvrWSUXQ22rH3ldEpMM",
+        "source_sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28",
+        "target_digest": "360911246dfaf0b3e79e47d4b860e996cf17cd0efcb9477f8b5cd257eff16183"
+      },
       "source": {
         "authors": [
           "Roman V. Buniy",
@@ -36,7 +60,7 @@
         "revision": "f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
         "sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "360911246dfaf0b3e79e47d4b860e996cf17cd0efcb9477f8b5cd257eff16183"
     }
   }
