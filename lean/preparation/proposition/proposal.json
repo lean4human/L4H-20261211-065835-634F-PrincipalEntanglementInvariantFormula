@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$ and choose a basis in each local factor. Put $I_i=\\{1,\\ldots,d_i\\}$ and $I_D=\\prod_{i=1}^n I_i$. A tensor has coordinates $v\\in\\mathbb C^{I_D}$. For $x\\in I_D$ and $a\\in I_i$, let $x[i\\leftarrow a]$ be $x$ with its $i$-th coordinate replaced by $a$. For each $v$, define $K_D(v)$ to be the complex vector space of all $w\\in\\mathbb C^{I_D}$ satisfying\n$$\n\\sum_{\\substack{x\\in I_D\\\\x_i=b}} v_{x[i\\leftarrow a]}\\,w_x=0\n\\qquad(1\\le i\\le n,\\ a,b\\in I_i).\n$$\nThese simultaneous contractions pair all factors except the $i$-th and use complex multiplication without conjugation.",
+      "id": "coordinates-and-joint-kernel",
+      "lean_fragment": "let Coordinates := fun (n : ℕ) (d : Fin n → ℕ) => ∀ i : Fin n, Fin (d i)\n  let jointNullity : (n : ℕ) → (d : Fin n → ℕ) → (Coordinates n d → ℂ) → ℕ :=\n    fun n d v =>\n      let State := Coordinates n d → ℂ\n      let joint : State →ₗ[ℂ] (∀ i : Fin n, Fin (d i) → Fin (d i) → ℂ) :=\n        LinearMap.pi fun (i : Fin n) =>\n          LinearMap.pi fun (a : Fin (d i)) =>\n            LinearMap.pi fun (b : Fin (d i)) =>\n              (Finset.univ : Finset (Coordinates n d)).sum fun x =>\n                if x i = b then\n                  v (fun j =>\n                    if h : j = i then\n                      cast (congrArg (fun k : Fin n => Fin (d k)) h.symm) a\n                    else x j) • (LinearMap.proj x : State →ₗ[ℂ] ℂ)\n                else 0\n      Module.finrank ℂ (LinearMap.ker joint)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The principal invariant in the conjecture is the least possible nullity $N_D=\\min_{v\\in\\mathbb C^{I_D}}\\dim_{\\mathbb C}K_D(v)$. Thus the proposed value must be attained by some tensor and be a lower bound for the nullity of every tensor.",
+      "id": "least-nullity-attained",
+      "lean_fragment": "let hasPrincipalValue : (n : ℕ) → (d : Fin n → ℕ) → ℕ → Prop :=\n    fun n d m =>\n      (∃ v : Coordinates n d → ℂ, jointNullity n d v = m) ∧\n        ∀ v : Coordinates n d → ℂ, m ≤ jointNullity n d v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. If $n=3$ and $\\min(d_1,d_2,d_3)=2$, then for every pair of integers $r,s\\ge 2$ and every permutation $\\pi$ of $\\{1,2,3\\}$, with $(e_1,e_2,e_3)=(2,r,s)$, the formula is\n   $$\n   N_{(e_{\\pi(1)},e_{\\pi(2)},e_{\\pi(3)})}=\\delta_{r,s}\\max(0,r-3),\n   $$\n   where $\\delta_{r,s}$ is the Kronecker delta.",
+      "id": "equation-seven",
+      "lean_fragment": "(∀ d : Fin 3 → ℕ, (∀ i, 2 ≤ d i) →\n    ∀ i j k : Fin 3, i ≠ j → i ≠ k → j ≠ k → d i = 2 →\n      hasPrincipalValue 3 d (if d j = d k then d j - 3 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $n=3$ and $\\min(d_1,d_2,d_3)\\ge 3$, or if $n\\ge 4$ and each $d_i\\ge 1$, the formula is\n   $$\n   N_D=\\max\\left(0,\\prod_{i=1}^{n}d_i-\\sum_{i=1}^{n}d_i^2+n-1\\right).\n   $$",
+      "id": "equation-eight-positive-part",
+      "lean_fragment": "let generalValue : (n : ℕ) → (Fin n → ℕ) → ℕ :=\n    fun n d =>\n      ((Finset.univ : Finset (Fin n)).prod d) + n -\n        ((Finset.univ : Finset (Fin n)).sum (fun i => d i ^ 2) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $n=3$ and $\\min(d_1,d_2,d_3)\\ge 3$, or if $n\\ge 4$ and each $d_i\\ge 1$",
+      "id": "equation-eight-dimension-branches",
+      "lean_fragment": "(∀ d : Fin 3 → ℕ, (∀ i, 3 ≤ d i) →\n    hasPrincipalValue 3 d (generalValue 3 d)) ∧\n  (∀ (n : ℕ) (d : Fin n → ℕ), 4 ≤ n → (∀ i, 1 ≤ d i) →\n    hasPrincipalValue n d (generalValue n d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes both equalities for complex tensors and requires attainment of each proposed value and a lower bound valid for every tensor at the same dimensions.",
+      "credit": "Roman V. Buniy, Robert P. Feger, and Thomas W. Kephart posed both formulas in the first version of their 2022 preprint. Appendix A gives the equal dimension tripartite case for local dimension at least two. Appendix B assumes the proposed general formula to derive its properties.",
+      "motivation": "The least joint contraction nullity measures entanglement involving all factors. The conjecture asks whether the proposed formulas compute this minimum from the number and dimensions of the factors.",
+      "statement": "For each tuple of positive local dimensions $D=(d_1,\\ldots,d_n)$ in the following ranges, determine whether the principal entanglement invariant $N_D$ satisfies the proposed formulas.\n\n1. If $n=3$ and $\\min(d_1,d_2,d_3)=2$, then for every pair of integers $r,s\\ge 2$ and every permutation $\\pi$ of $\\{1,2,3\\}$, with $(e_1,e_2,e_3)=(2,r,s)$, the formula is\n   $$\n   N_{(e_{\\pi(1)},e_{\\pi(2)},e_{\\pi(3)})}=\\delta_{r,s}\\max(0,r-3),\n   $$\n   where $\\delta_{r,s}$ is the Kronecker delta.\n2. If $n=3$ and $\\min(d_1,d_2,d_3)\\ge 3$, or if $n\\ge 4$ and each $d_i\\ge 1$, the formula is\n   $$\n   N_D=\\max\\left(0,\\prod_{i=1}^{n}d_i-\\sum_{i=1}^{n}d_i^2+n-1\\right).\n   $$",
+      "title": "The principal entanglement invariant of multipartite systems"
+    },
+    "zh": {
+      "contribution": "这一形式化目标保留复张量情形的两条猜测等式。对每组适用的维数，它要求有张量达到猜测值，并要求所有张量的联合核维数均不小于该值。",
+      "credit": "罗曼·布尼伊、罗伯特·费格和托马斯·凯普哈特在二〇二二年预印本第一版提出两条公式。附录甲给出局部维数至少为二的三部等维特例。附录乙以猜测的通式为前提推导其性质。",
+      "motivation": "最小联合缩并核维数刻画涉及全部因子的纠缠程度。猜想询问能否用所提出的公式，根据因子数和各局部维数计算这个最小值。",
+      "statement": "对下列范围内的每个正整数局部维数组 $D=(d_1,\\ldots,d_n)$，问主纠缠不变量 $N_D$ 是否满足以下公式。\n\n1. 若 $n=3$ 且 $\\min(d_1,d_2,d_3)=2$，则对任意整数 $r,s\\ge 2$ 和 $\\{1,2,3\\}$ 的任意排列 $\\pi$，令 $(e_1,e_2,e_3)=(2,r,s)$，所猜测的公式为\n   $$\n   N_{(e_{\\pi(1)},e_{\\pi(2)},e_{\\pi(3)})}=\\delta_{r,s}\\max(0,r-3),\n   $$\n   其中 $\\delta_{r,s}$ 为克罗内克符号。\n2. 若 $n=3$ 且 $\\min(d_1,d_2,d_3)\\ge 3$，或 $n\\ge 4$ 且每个 $d_i\\ge 1$，所猜测的公式为\n   $$\n   N_D=\\max\\left(0,\\prod_{i=1}^{n}d_i-\\sum_{i=1}^{n}d_i^2+n-1\\right).\n   $$",
+      "title": "多部系统的主纠缠不变量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065835-634F-PrincipalEntanglementInvariantFormula",
+  "review_scope": {
+    "boundary_cases": "The special formula includes repeated dimensions and yields zero for unequal remaining dimensions or equal dimensions at most three. The general formula retains factors of dimension one when there are at least four factors and truncates negative values to zero.",
+    "correspondence": {
+      "conclusion": "For every eligible tuple, a tensor attains the proposed joint contraction nullity and every tensor at the same dimensions has nullity at least that value.",
+      "correspondence": "Finite dependent coordinates represent the product basis. The nested linear map collects all complementary contractions. Attainment and the universal lower bound characterize the exact minimum.",
+      "definitions": "The tensor coordinate expansion occurs on page four. The complement families and least principal invariant occur on pages eight and nine. The three block equations in Appendix A exhibit the complex bilinear coordinate convention.",
+      "hypotheses": "The special range has three factors and minimum local dimension two. The general range has three factors all of dimension at least three or at least four factors of arbitrary positive dimensions.",
+      "reviewer": "site-review-zEjTgH6OK3-NX8loxrkUbyL6AvrWSUXQ22rH3ldEpMM",
+      "scope": "The conjunction contains both formulas of the original conjecture. The authors posed a separate conjecture on the size of the coordinate support. Appendix A proves the equal dimension tripartite case for local dimension at least two. Appendix B assumes the proposed general formula to derive its properties.",
+      "source_statement": "Page sixteen in the first arXiv version states Conjecture Three dot Three as Equations Seven and Eight for the stated multipartite dimension ranges."
+    },
+    "dependencies": "The target depends on Mathlib for finite dependent coordinates, finite sums and products, complex linear maps, and finite kernel dimension. No typicality or maximally entangled class membership is a premise.",
+    "domains": "Tensor coordinates and contraction coefficients are complex. Local indices range over finite sets of the specified positive sizes, and kernel dimension is a natural number.",
+    "nonvacuity": "Each range has admissible tuples. It contains the triple of twos, the triple of threes, or the quadruple of twos respectively. Each predicted value still requires an actual tensor attaining it.",
+    "preparer": "site-publication-f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
+    "reviewer": "site-review-zEjTgH6OK3-NX8loxrkUbyL6AvrWSUXQ22rH3ldEpMM",
+    "source_sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28",
+    "target_digest": "360911246dfaf0b3e79e47d4b860e996cf17cd0efcb9477f8b5cd257eff16183"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman V. Buniy",
+      "Robert P. Feger",
+      "Thomas W. Kephart"
+    ],
+    "locator": "Page sixteen, Section Three, subsection C, Conjecture Three dot Three, Equations Seven and Eight.",
+    "path": "README.md",
+    "prior_credit": "Buniy, Feger and Kephart proposed both formulas in the first version of their 2022 preprint. Appendix A proves the equal-dimension tripartite case as part of its theorem on symmetric states. Appendix B derives properties using the proposed general formula.",
+    "revision": "f6b22978ff9a6a473ac611d6a0d8ea5d6d5df616",
+    "sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28"
+  },
+  "source_digest": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28",
+  "sources": {
+    "README.md": {
+      "sha256": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Coordinates := fun (n : ℕ) (d : Fin n → ℕ) => ∀ i : Fin n, Fin (d i)\n  let jointNullity : (n : ℕ) → (d : Fin n → ℕ) → (Coordinates n d → ℂ) → ℕ :=\n    fun n d v =>\n      let State := Coordinates n d → ℂ\n      let joint : State →ₗ[ℂ] (∀ i : Fin n, Fin (d i) → Fin (d i) → ℂ) :=\n        LinearMap.pi fun (i : Fin n) =>\n          LinearMap.pi fun (a : Fin (d i)) =>\n            LinearMap.pi fun (b : Fin (d i)) =>\n              (Finset.univ : Finset (Coordinates n d)).sum fun x =>\n                if x i = b then\n                  v (fun j =>\n                    if h : j = i then\n                      cast (congrArg (fun k : Fin n => Fin (d k)) h.symm) a\n                    else x j) • (LinearMap.proj x : State →ₗ[ℂ] ℂ)\n                else 0\n      Module.finrank ℂ (LinearMap.ker joint)\n  let hasPrincipalValue : (n : ℕ) → (d : Fin n → ℕ) → ℕ → Prop :=\n    fun n d m =>\n      (∃ v : Coordinates n d → ℂ, jointNullity n d v = m) ∧\n        ∀ v : Coordinates n d → ℂ, m ≤ jointNullity n d v\n  let generalValue : (n : ℕ) → (Fin n → ℕ) → ℕ :=\n    fun n d =>\n      ((Finset.univ : Finset (Fin n)).prod d) + n -\n        ((Finset.univ : Finset (Fin n)).sum (fun i => d i ^ 2) + 1)\n  (∀ d : Fin 3 → ℕ, (∀ i, 2 ≤ d i) →\n    ∀ i j k : Fin 3, i ≠ j → i ≠ k → j ≠ k → d i = 2 →\n      hasPrincipalValue 3 d (if d j = d k then d j - 3 else 0)) ∧\n  (∀ d : Fin 3 → ℕ, (∀ i, 3 ≤ d i) →\n    hasPrincipalValue 3 d (generalValue 3 d)) ∧\n  (∀ (n : ℕ) (d : Fin n → ℕ), 4 ≤ n → (∀ i, 1 ≤ d i) →\n    hasPrincipalValue n d (generalValue n d))\n",
+    "state": "preparing",
+    "target_digest": "360911246dfaf0b3e79e47d4b860e996cf17cd0efcb9477f8b5cd257eff16183"
+  },
+  "target_id": "proposition"
+}
