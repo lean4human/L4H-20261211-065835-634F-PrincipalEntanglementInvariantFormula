@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A factor of dimension one contributes one equation. In higher dimensions both diagonal and off diagonal equations are retained.",
+      "clause": "coordinates-and-joint-kernel",
+      "conclusion": "The kernel of the nested linear map is the space of tensors satisfying all complementary contractions simultaneously.",
+      "definitions": "A complex valued function on the finite product index set records every coordinate in the tensor product basis.",
+      "dependencies": "The finite sum filters on the second retained index and places the first retained index in the coefficient tensor. No product uses complex conjugation.",
+      "hypotheses": "Both tensors range over the same complex coordinate space with fixed finite positive factor dimensions.",
+      "nonvacuity": "Every allowed tuple has a nonempty finite index set, and the homogeneous system admits the zero vector.",
+      "quantifiers": "For every pair of tensors the equations range over all local factors and every ordered pair of coordinates in the retained factor.",
+      "scope_and_credit": "The authors introduce product coordinates on page four and the complement families on pages seven and eight. Appendix A gives the three joint contractions and their joint nullity on page twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a proposed zero value the witness still requires a zero dimensional kernel, although the lower bound is automatic.",
+      "clause": "least-nullity-attained",
+      "conclusion": "The witness supplies attainment at the prescribed value and the universal inequality gives its minimality.",
+      "definitions": "The principal value is the minimum over tensors of the complex dimension of their joint contraction kernel.",
+      "dependencies": "The nullity uses the finite rank of the kernel submodule over the complex numbers and the common contraction map.",
+      "hypotheses": "Each tensor in the witness and lower bound quantifiers has the same dimensions. The field is complex in both quantifiers.",
+      "nonvacuity": "The tensor space is inhabited and all kernel dimensions lie in a finite range. The target specifies which dimension is least.",
+      "quantifiers": "For each eligible fixed tuple, some tensor attains the candidate dimension and every tensor at the same dimensions satisfies the lower bound.",
+      "scope_and_credit": "Pages eight and nine select the least principal invariant. Definition Two dot One discusses simultaneous minimization of other invariants for class membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When dimensions repeat, different permutations may yield the same tuple without changing the prediction. The triple of twos is included.",
+      "clause": "equation-seven",
+      "conclusion": "Unequal remaining dimensions give zero. Equal remaining dimensions give their common dimension less three, truncated at zero.",
+      "definitions": "Three pairwise distinct indices cover exactly the three positions, and the equality test of the remaining dimensions encodes the Kronecker delta.",
+      "dependencies": "The equality test chooses the branch, and natural number subtraction in the equal case implements the positive part.",
+      "hypotheses": "All dimensions are at least two and one selected index has dimension exactly two. This is precisely minimum dimension two.",
+      "nonvacuity": "The tuple with dimensions two, four and four is admissible and its predicted minimum is one.",
+      "quantifiers": "The claim ranges over both integer dimensions at least two and every permutation of the three positions.",
+      "scope_and_credit": "This is Equation Seven of Conjecture Three dot Three on page sixteen by Buniy, Feger, and Kephart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete signed expression is truncated only after the factor count has been included.",
+      "clause": "equation-eight-positive-part",
+      "conclusion": "One natural number subtraction takes the sum of squares plus one away from the product plus the factor count, giving the prescribed zero truncation.",
+      "definitions": "The candidate is the positive part of the product of the dimensions minus the sum of their squares plus the number of factors minus one.",
+      "dependencies": "Finite product and sum index the same dimension function, and the result is supplied to the minimum predicate.",
+      "hypotheses": "The expression applies to triples whose dimensions are at least three and tuples with at least four positive dimensional factors.",
+      "nonvacuity": "Both positive and zero predicted values occur, for example at the triple of threes and the tuple with dimensions three, three and seven.",
+      "quantifiers": "For each admissible tuple, the product and the sum of squares range over every factor once.",
+      "scope_and_credit": "Buniy, Feger and Kephart state the expression as Equation Eight on page sixteen. Appendix A proves the equal dimension tripartite instance. Appendix B assumes the expression to derive its properties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four or more factor branch retains dimension one. The target includes no assertion for pairs or triples of minimum dimension one.",
+      "clause": "equation-eight-dimension-branches",
+      "conclusion": "Each admissible tuple in either branch requires the exact minimum. Both branches belong to the same conjunction.",
+      "definitions": "A natural dimension is assigned to each of the finitely many factor indices. Both clauses use the same expression.",
+      "dependencies": "Both branches use the same joint kernel and attainment predicate as the special formula without changing the product basis.",
+      "hypotheses": "For triples each dimension is at least three. For four or more factors the lower bound is one.",
+      "nonvacuity": "The triple of threes and the quadruple of twos satisfy the respective branches, and the dimension one boundary also occurs.",
+      "quantifiers": "The first universal clause ranges over all eligible triples. The second ranges over all factor counts at least four and every eligible tuple at that count.",
+      "scope_and_credit": "Page sixteen states both ranges. Tables Ten and Eleven use dimension one, and Appendix B on page thirty one explicitly uses positive dimensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45633312a068aa9861a98a8b595e3fc09368f0676fcc47c78b1b3c5927cdcded",
+  "repository": "lean4human/L4H-20261211-065835-634F-PrincipalEntanglementInvariantFormula",
+  "reviewer_operation": "site-review-zEjTgH6OK3-NX8loxrkUbyL6AvrWSUXQ22rH3ldEpMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean declaration cover Conjecture Three dot Three on page sixteen of the first arXiv version. Equation Seven covers every permutation of each triple with minimum dimension two. Equation Eight covers the remaining stated tripartite range and all positive dimensional tuples with at least four factors. The product basis, joint contractions and minimum are present, with a witness and a universal lower bound. The original conjecture about the shortest coordinate length is stated separately on page eighteen.",
+  "source_digest": "83c1312763daa240c0a0077f9a0e3d6efc143d65d5bdb5b5690633de47a17a28",
+  "target_id": "proposition"
+}
